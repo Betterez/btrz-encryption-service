@@ -1,7 +1,6 @@
-"use strict";
-
-const expect = require("chai").expect,
-  service = require("../index")("AES256", "secretKey");
+const {describe, it} = require("node:test");
+const assert = require("node:assert/strict");
+const service = require("../index")("AES256", "secretKey");
 
 describe("Encryption Service", () => {
   describe("#encryptIv()", () => {
@@ -9,7 +8,7 @@ describe("Encryption Service", () => {
       const text = "my password",
         result = service.encryptIv(text);
 
-      expect(result).to.be.eql("b6441f655c01bed788ccc56be7a21fda");
+      assert.strictEqual(result, "b6441f655c01bed788ccc56be7a21fda");
     });
   });
 
@@ -21,17 +20,17 @@ describe("Encryption Service", () => {
         },
         result = service.getEncryptedObjectTextProps(object);
 
-      expect(result.prop1).to.be.eql("268113052ab0dd5bd2b0227a8915d83c");
-      expect(result.prop2).to.be.eql("f12af480a2c377a0a385008e8c9a6a66");
+      assert.strictEqual(result.prop1, "268113052ab0dd5bd2b0227a8915d83c");
+      assert.strictEqual(result.prop2, "f12af480a2c377a0a385008e8c9a6a66");
     });
-  }); 
-  
+  });
+
   describe("#decryptIv()", () => {
     it("should decrypt the text", () => {
       const text = "b6441f655c01bed788ccc56be7a21fda",
         result = service.decryptIv(text);
 
-      expect(result).to.be.eql("my password");
+      assert.strictEqual(result, "my password");
     });
   });
 
@@ -43,8 +42,8 @@ describe("Encryption Service", () => {
         },
         result = service.getDecryptedObjectTextProps(object);
 
-      expect(result.prop1).to.be.eql("prop1");
-      expect(result.prop2).to.be.eql("prop2");
+      assert.strictEqual(result.prop1, "prop1");
+      assert.strictEqual(result.prop2, "prop2");
     });
-  });    
+  });
 });

@@ -3,9 +3,7 @@ module.exports = {
     // https://github.com/feross/standard/blob/master/RULES.md#javascript-standard-style
     extends: "eslint:recommended",
     // required to lint *.vue files
-    plugins: [
-      "mocha"
-    ],
+    plugins: [],
     "parserOptions": {
       "ecmaVersion": 6,
       "sourceType": "module",
@@ -16,16 +14,10 @@ module.exports = {
     "env": {
       "browser": true,
       "es6": true,
-      "node": true,
-      "mocha": true
+      "node": true
     },
     // add your custom rules here
     "rules": {
-      // Mocha
-      "mocha/handle-done-callback": 2,
-      "mocha/no-global-tests": 2,
-  
-  
       "array-callback-return": 2,
       "consistent-return": 2,
       "curly": 2,
