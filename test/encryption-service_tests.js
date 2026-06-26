@@ -1,6 +1,6 @@
-const {describe, it} = require("node:test");
-const assert = require("node:assert/strict");
-const service = require("../index")("AES256", "secretKey");
+const {describe, it} = require("node:test"),
+  assert = require("node:assert/strict"),
+  service = require("../index")("AES256", "secretKey");
 
 describe("Encryption Service", () => {
   describe("#encryptIv()", () => {
