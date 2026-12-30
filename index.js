@@ -3,3 +3,9 @@ module.exports = (algorithm, key) => {
 
   return new EncryptionService(algorithm, key);
 };
+
+module.exports.createEnvelopeService = (wrappingKey, wrappingKeyId) => {
+  const EnvelopeEncryptionService = require("./src/envelope-encryption-service");
+
+  return new EnvelopeEncryptionService(wrappingKey, wrappingKeyId);
+};
